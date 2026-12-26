@@ -4,23 +4,24 @@
 
 EFIHub is a graphical hardware debugging and system utility suite designed to run directly in UEFI/EFI environments. It is built with LVGL and aims to provide a modern, intuitive interface for low-level diagnostics without requiring an operating system.
 
-Current version: **v0.3**.
+Current version: **v0.4** (see [GitHub Releases](https://github.com/uefibin/EFIHub/releases) for changelogs).
 
-## Screenshot
+## Screenshots
 
+### Main Desktop
 ![EFIHub main screen](docs/images/efihub.png)
 
-## Changes in v0.3
+### Files (ISO Mount & Boot)
+![ISO mount and boot modal](docs/images/files-iso.png)
 
-- Add the **Variables** UEFI variable manager with enumeration, search, editable filter, creation, chunked editing (up to 1 MiB in 512-byte segments), raw import/export, deletion, and `BootOrder` reordering.
-- Add mouse, scroll wheel, and precision touchpad support: automatically detects and enables I2C-HID precision touchpads on startup (bottom-right press and two-finger tap right-click, two-finger vertical scrolling, palm rejection, and clean restore on exit), with concurrent relative and absolute pointer reporting.
-- Add built-in NTFS filesystem support with session-scoped *Auto*, *Read-only*, and *Disabled* policies (dirty, hibernated, and read-only volumes are restricted automatically); Files assigns display drive letters starting from `C:` and shows volume capacity.
-- Add a global Chinese Pinyin IME (continuous full-pinyin, common phrases, first-character correction, and suffix continuation), toggled via the taskbar indicator or `Ctrl+Space`.
-- Expand **Settings**: add a **Devices** page (mouse wheel and touchpad two-finger scroll directions); add software display scaling, global animations toggle, session-scoped English/Chinese switching, and boot font status to **Display**; add NTFS policy control to **Storage**.
-- Enhance **Files** and **Text Editor**: clickable breadcrumb path bar, back/forward history, create file/folder, copy/cut/paste, rename, and properties with recursive folder statistics and read-only/hidden attribute editing; automatic ASCII / UTF-8 / UTF-16 BOM / GBK text decoding.
-- Unify right-click and `Shift+F10` context menus, modal confirmation dialogs, and layered `Esc`/`F11` dismissal; expand SMBIOS Type 0–46 field decoding.
-- Rework software display scaling to keep the native physical GOP mode locked after boot, dynamically offer valid scale steps (`100%`–`200%`), relayout desktop/focus highlight/status bar/active & fullscreen windows, and remap pointer coordinates proportionally.
-- Cover all 3,500 Level-1 common Simplified Chinese characters (3,502 Han glyphs total) in the built-in font, and fix blurry Chinese rendering when Windows boot fonts are present (built-in font takes priority; boot font serves as fallback for rare characters).
+### File Properties
+![File properties dialog](docs/images/files-properties.png)
+
+### ACPI ASL Disassembly
+![ACPI ASL disassembly](docs/images/acpi-asl.png)
+
+### Display Scaling Settings
+![Display scaling settings](docs/images/settings-display.png)
 
 ## Current Features
 
@@ -35,10 +36,12 @@ Current version: **v0.3**.
   - MSR
   - CPUID
 - USB
-- ACPI
+- ACPI (Details / ASL Disassembly / Hex)
 - Files
-  - Built-in NTFS access (Auto / Read-only / Disabled)
-  - Breadcrumb navigation, back/forward history, file operations
+  - FAT32 / built-in NTFS access (Auto / Read-only / Disabled)
+  - Read-only ISO image mounting (UDF / ISO 9660 / Joliet / Rock Ridge, including `>4 GiB` files)
+  - UEFI ISO boot (RAM Disk / Direct Boot, automatic Windows 10/11 installer ISO mounting in WinPE)
+  - Breadcrumb navigation, back/forward history, file operations, pinned table headers
   - Properties dialog with recursive counts and read-only/hidden attributes
 - Text Editor
   - Auto encoding detection (ASCII / UTF-8 / UTF-16 BOM / GBK)
@@ -46,7 +49,7 @@ Current version: **v0.3**.
 - BCD
 - Variables (UEFI variable manager)
 - Settings
-  - Display (scaling, animations, language switch, boot font status)
+  - Display (auto-scaling, `250%` option, persisted scale, animations, language switch, boot font status)
   - Devices (mouse wheel and touchpad scroll directions)
   - Storage (NTFS access policy)
 
@@ -58,9 +61,9 @@ Current version: **v0.3**.
 - Mini App based organization
 - Unified keyboard/mouse navigation, context menus, and shortcut hints
 - Mouse, wheel, and automatic I2C-HID precision touchpad support
-- Software display scaling and fullscreen-adaptive layouts across all 14 enabled Mini Apps
+- Persisted software display scaling and fullscreen-adaptive layouts across all 14 enabled Mini Apps
 - Bilingual UI (English / Simplified Chinese) and global Pinyin IME
-- FAT32 / NTFS file management and multi-encoding text editor
+- FAT32 / NTFS / ISO file management and multi-encoding text editor
 - Low-level hardware register, UEFI variable, and firmware data inspection
 
 ## Keyboard & Pointer Navigation
@@ -78,7 +81,7 @@ Common shortcuts include:
 - `Right-click` / `Shift + F10` / long-press: open context menu
 - `Ctrl + N` / `Insert`: create a new file / folder in Files
 - `Ctrl + Space`: toggle global English / Chinese Pinyin IME (also clickable in the taskbar)
-- `F12` / `Print Screen`: save a screenshot to `\Screenshots\Screenshot-0001.bmp` on the application's drive. File numbers increase automatically. Print Screen requires firmware support for the SysRq key state.
+- `Shift + Win + S`: save a screenshot to `\EFIHUB\Screenshots\SHOT0000.BMP` on the application's drive. File numbers increase automatically.
 
 ## Download
 
@@ -106,4 +109,3 @@ EH_X64.efi
 - Author: bin
 - WeChat Official Account: UEFI那点事
 - Blog: https://ay123.net
-
